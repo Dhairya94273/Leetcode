@@ -16,9 +16,9 @@ public:
     int climbStairs(int n) {
 
         if(n <= 2) return n;
-
+        //tebulation
         vector<int> dp(n+1, 0);
-
+       
         dp[1] = 1;
         dp[2] = 2;
 
