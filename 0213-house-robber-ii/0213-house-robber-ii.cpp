@@ -2,16 +2,22 @@ class Solution {
 public:
     int helper(vector<int>& nums , int st , int end) {
         int n = nums.size();
-        vector<int> dp(n - 1);
+        //vector<int> dp(n - 1);
 
-        dp[0] = nums[st];
-        dp[1] = max(nums[st], nums[st + 1]);
+        //dp[0] = nums[st];
+        //dp[1] = max(nums[st], nums[st + 1]);
+
+        int prev1 = nums[st];
+        int prev2 = max(nums[st] , nums[st+1]);
+        int ans = prev2;
 
         for (int i = st + 2 , j = 2; i <= end ; i++ , j++) {
-            dp[j] = max(dp[j-2] + nums[i] , dp[j-1]);
+            //dp[j] = max(dp[j-2] + nums[i] , dp[j-1]);
+            ans = max(prev1 + nums[i] , prev2);
+            prev1 = prev2;
+            prev2 = ans;
         }
-
-        return dp[n-2];
+        return ans;
     }
     int rob(vector<int>& nums) {
         if (nums.size() <= 1) {
